@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>three.js webgpu - text - ultra-text</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<meta property="og:title" content="three.js webgpu - text - ultra-text">
+		<meta property="og:type" content="website">
+		<meta property="og:url" content="https://threejs.org/examples/webgpu_text_ultra.html">
+		<meta property="og:image" content="https://threejs.org/examples/screenshots/webgpu_text_ultra.jpg">
+		<link type="text/css" rel="stylesheet" href="example.css">
+		<style>
+			#card {
+				position: fixed;
+				left: -9999px;
+				top: 0;
+				width: 450px;
+				box-sizing: border-box;
+				padding: 30px 32px;
+				background: #f8f7f1;
+				color: #14171d;
+				font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+				pointer-events: none;
+			}
+
+			.kicker {
+				margin: 0 0 12px;
+				color: #177a69;
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 1.5px;
+				line-height: 14px;
+			}
+
+			.title {
+				margin: 0;
+				font-size: 46px;
+				font-weight: 700;
+				letter-spacing: -0.4px;
+				line-height: 0.96;
+			}
+
+			.lead {
+				margin: 20px 0 0;
+				color: #3c424c;
+				font-size: 17px;
+				line-height: 1.46;
+			}
+
+			.lead strong {
+				color: #aa441c;
+				font-weight: 700;
+			}
+
+			.media-row {
+				display: flex;
+				gap: 28px;
+				margin-top: 20px;
+			}
+
+			.media-item {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 7px;
+			}
+
+			.media-label {
+				color: #177a69;
+				font-size: 10px;
+				font-weight: 700;
+				letter-spacing: 1px;
+				line-height: 12px;
+			}
+
+			.emoji-sample {
+				font-size: 24px;
+				line-height: 34px;
+				white-space: nowrap;
+			}
+
+			.rule {
+				width: 66%;
+				height: 1px;
+				margin: 22px 0;
+				background: #cec8ba;
+			}
+
+			.chips {
+				display: grid;
+				max-width: 82%;
+				gap: 7px;
+				grid-template-columns: repeat(3, 1fr);
+			}
+
+			.chip {
+				padding: 10px 10px 11px;
+				background: #177a69;
+				color: #f8f7f1;
+			}
+
+			.chip-key {
+				display: block;
+				font-size: 10px;
+				font-weight: 700;
+				letter-spacing: 0.8px;
+				line-height: 13px;
+			}
+
+			.chip-value {
+				display: block;
+				margin-top: 4px;
+				font-size: 16px;
+				font-weight: 700;
+				line-height: 20px;
+			}
+		</style>
+	</head>
+
+	<body>
+
+		<div id="info">
+			<a href="https://threejs.org/" target="_blank" rel="noopener" class="logo-link"></a>
+
+			<div class="title-wrapper">
+				<a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a><span>ultra-text</span>
+			</div>
+
+			<small>
+				HTML &amp; CSS to WebGPU with <a href="https://github.com/Makio64/ultra-text" target="_blank" rel="noopener">ultra-text</a> (<a href="https://ultra-text.makio.io/docs" target="_blank" rel="noopener">docs</a>) by <a href="https://makio.io" target="_blank" rel="noopener">David Ronai</a>.<br/>
+				<span id="status"></span>
+			</small>
+		</div>
+
+		<article id="card" data-text-rect data-text-receive-shadow>
+			<p class="kicker" data-text-block>THREE.JS · WEBGPU · TSL</p>
+			<h1 class="title" data-text-block>Ultra Text.<br/>HTML to WebGPU.</h1>
+			<p class="lead" data-text-block>
+				<strong>Browser layout, kept intact.</strong><br/>Crisp letters, animated on the GPU.
+			</p>
+
+			<div class="media-row">
+				<div class="media-item">
+					<span class="media-label" data-text-block>MULTILINGUAL &amp; EMOJI</span>
+					<span class="emoji-sample" data-text-block>日本語 · العربية · 🚀 🎨</span>
+				</div>
+				<div class="media-item">
+					<span class="media-label" data-text-block>INLINE SVG</span>
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="34" height="34">
+						<circle cx="12" cy="12" r="9" fill="#1f9c86"/>
+						<circle cx="24" cy="12" r="9" fill="#6e7dfa"/>
+						<circle cx="24" cy="24" r="9" fill="#fa733d"/>
+						<circle cx="12" cy="24" r="9" fill="#f2c43f"/>
+						<circle cx="18" cy="18" r="5" fill="#222b30"/>
+					</svg>
+				</div>
+			</div>
+
+			<div class="rule" data-text-rect data-text-receive-shadow></div>
+
+			<div class="chips">
+				<div class="chip" data-text-rect data-text-receive-shadow>
+					<span class="chip-key" data-text-block>BACKEND</span>
+					<strong id="stat-backend" class="chip-value" data-text-block>—</strong>
+				</div>
+				<div class="chip" data-text-rect data-text-receive-shadow>
+					<span class="chip-key" data-text-block>GLYPHS</span>
+					<strong id="stat-glyphs" class="chip-value" data-text-block>—</strong>
+				</div>
+				<div class="chip" data-text-rect data-text-receive-shadow>
+					<span class="chip-key" data-text-block>DRAWS</span>
+					<strong id="stat-draws" class="chip-value" data-text-block>—</strong>
+				</div>
+			</div>
+		</article>
+
+		<script type="importmap">
+			{
+				"imports": {
+					"three": "../build/three.webgpu.js",
+					"three/webgpu": "../build/three.webgpu.js",
+					"three/tsl": "../build/three.tsl.js",
+					"three/addons/": "./jsm/",
+					"ultra-text": "https://cdn.jsdelivr.net/npm/ultra-text@1.4.0/dist/index.js"
+				}
+			}
+		</script>
+
+		<script type="module">
+
+			import * as THREE from 'three/webgpu';
+			import {
+				color, diffuseColor, float, frontFacing, interleavedGradientNoise,
+				length, mix, normalWorld, output, positionLocal, reflector,
+				screenCoordinate, screenUV, sin, smoothstep, time, uniform, vec2, vec3
+			} from 'three/tsl';
+			import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+			import { Inspector } from 'three/addons/inspector/Inspector.js';
+			import { DomText, Text } from 'ultra-text';
+
+			const cardSource = document.getElementById( 'card' );
+			const statBackend = document.getElementById( 'stat-backend' );
+			const statGlyphs = document.getElementById( 'stat-glyphs' );
+			const statDraws = document.getElementById( 'stat-draws' );
+			const status = document.getElementById( 'status' );
+
+			const params = { backend: 'auto', motion: 'none', tslWave: 0, animate: true };
+			const uWave = uniform( params.tslWave );
+			const vertex = ( { position } ) => position.add( vec3( 0, 0, sin( position.x.mul( 2.2 ).add( time.mul( 2.4 ) ) ).mul( uWave ) ) );
+
+			let camera, scene, renderer, controls, stage, cardRig, heroPivot;
+			let card = null, hero = null, generation = 0, elapsed = 0, lastTime = 0;
+
+			init();
+
+			async function init() {
+
+				renderer = new THREE.WebGPURenderer( { antialias: true } );
+				renderer.setPixelRatio( Math.min( window.devicePixelRatio, 2 ) );
+				renderer.setSize( window.innerWidth, window.innerHeight );
+				renderer.toneMapping = THREE.NoToneMapping;
+				renderer.shadowMap.enabled = true;
+				renderer.shadowMap.type = THREE.PCFShadowMap;
+				renderer.domElement.setAttribute( 'aria-hidden', 'true' );
+				renderer.inspector = new Inspector();
+				document.body.appendChild( renderer.domElement );
+
+				await renderer.init();
+
+				scene = new THREE.Scene();
+				const dither = interleavedGradientNoise( screenCoordinate.xy ).sub( 0.5 ).div( 255 );
+				const vignette = length( screenUV.sub( vec2( 0.5, 0.36 ) ).mul( vec2( 1, 1.35 ) ) );
+				scene.backgroundNode = mix( color( 0x06070a ), color( 0x191d25 ), float( 1 ).sub( smoothstep( 0, 0.68, vignette ) ) ).add( dither );
+
+				camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 0.1, 100 );
+				camera.position.set( - 0.5, 0.32, 10.1 );
+
+				controls = new OrbitControls( camera, renderer.domElement );
+				controls.enableDamping = true;
+				controls.target.set( 0.2, - 0.1, 0 );
+				controls.update();
+
+				const keyLight = new THREE.DirectionalLight( 0xfff1dd, 2.5 );
+				keyLight.position.set( 3.4, 2.2, 7.0 );
+				keyLight.target.position.set( 0.4, 0, 0 );
+				keyLight.castShadow = true;
+				keyLight.shadow.mapSize.set( 2048, 2048 );
+				keyLight.shadow.camera.near = 0.5;
+				keyLight.shadow.camera.far = 20;
+				keyLight.shadow.camera.left = - 4.2;
+				keyLight.shadow.camera.right = 4.2;
+				keyLight.shadow.camera.top = 4.2;
+				keyLight.shadow.camera.bottom = - 4.2;
+				keyLight.shadow.bias = - 0.0001;
+				keyLight.shadow.normalBias = 0.01;
+				scene.add( keyLight, keyLight.target );
+
+				stage = new THREE.Group();
+				cardRig = new THREE.Group();
+				heroPivot = new THREE.Group();
+				stage.add( cardRig, heroPivot );
+				scene.add( stage );
+
+				// Poster-colored 3D accents framing the editorial card
+				const shade = mix( float( 0.66 ), float( 1 ), normalWorld.dot( vec3( 0.42, 0.66, 0.62 ) ).mul( 0.5 ).add( 0.5 ) );
+				const accents = [
+					[ - 2.62, 2.50, - 0.45, 0.14, 0.14, 2.10, 0xf2c43f ],
+					[ 2.62, 2.50, - 0.45, 0.14, 0.14, 2.10, 0x6e7dfa ],
+					[ - 2.68, 0.30, - 1.08, 0.64, 0.64, 0.64, 0x1f9c86 ],
+					[ - 2.44, - 1.60, 1.43, 0.26, 1.20, 0.26, 0x2fd5b0 ],
+					[ 3.00, 1.90, 1.99, 0.58, 0.58, 0.58, 0xfa733d ],
+					[ - 3.20, 1.50, 1.68, 0.16, 0.88, 0.16, 0x828cff ]
+				];
+
+				for ( const [ x, y, z, w, h, d, hex ] of accents ) {
+
+					const mat = new THREE.MeshBasicNodeMaterial( { toneMapped: false } );
+					mat.colorNode = color( hex ).mul( shade );
+					const mesh = new THREE.Mesh( new THREE.BoxGeometry( w, h, d ), mat );
+					mesh.position.set( x, y, z );
+					stage.add( mesh );
+
+				}
+
+				// Soft additive studio floor reflection
+				const reflection = reflector( { resolutionScale: 0.35 } );
+				const radial = float( 1 ).sub( smoothstep( 0.12, 1, length( positionLocal.xy.div( 8 ) ) ) );
+				const floorMat = new THREE.MeshBasicNodeMaterial( {
+					transparent: true,
+					depthWrite: false,
+					toneMapped: false,
+					blending: THREE.AdditiveBlending
+				} );
+				floorMat.colorNode = reflection.rgb.pow( 1.14 ).mul( vec3( 0.8, 0.87, 0.95 ) ).mul( 0.085 ).mul( radial.pow( 2 ) );
+
+				const floor = new THREE.Mesh( new THREE.CircleGeometry( 8, 48 ), floorMat );
+				floor.rotation.x = - Math.PI / 2;
+				floor.position.set( 0, - 2.45, - 0.5 );
+				floor.renderOrder = - 10;
+				floor.add( reflection.target );
+				scene.add( floor );
+
+				await document.fonts.ready;
+				await buildText();
+
+				const gui = renderer.inspector.createParameters( 'Parameters' );
+				gui.add( params, 'backend', [ 'auto', 'sdf', 'slug' ] ).onChange( buildText );
+				gui.add( params, 'motion', [ 'none', 'slide-up', 'offset', 'scale', 'opacity', 'all' ] ).onChange( () => {
+
+					if ( card !== null ) card.setMotion( { mode: params.motion, enabled: params.motion !== 'none', strength: 0.14, speed: 1.2, stagger: 0.035 } );
+
+				} );
+				gui.add( params, 'tslWave', 0, 0.18, 0.005 ).onChange( v => ( uWave.value = v ) );
+				gui.add( params, 'animate' );
+
+				window.addEventListener( 'resize', onWindowResize );
+				renderer.setAnimationLoop( animate );
+
+			}
+
+			async function buildText() {
+
+				const id = ++ generation;
+				status.textContent = 'building...';
+
+				const [ nextCard, nextHero ] = await Promise.all( [
+					DomText.create( renderer, cardSource, {
+						pixelsPerUnit: 100,
+						quality: 'high',
+						textBackend: params.backend,
+						svg: true,
+						castShadow: false,
+						shadowFloor: 0.56,
+						side: THREE.DoubleSide,
+						panelDepth: 0,
+						rectDepth: 0.005,
+						textDepth: 0.015,
+						observe: false,
+						extraGlyphs: '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+						motion: { mode: params.motion, enabled: params.motion !== 'none', strength: 0.14, speed: 1.2, stagger: 0.035 },
+						vertex
+					} ),
+					Text.create( 'S', {
+						renderer,
+						pixelsPerUnit: 100,
+						quality: 'high',
+						textBackend: params.backend,
+						castShadow: true,
+						side: THREE.DoubleSide,
+						observe: false,
+						tone: { backdrop: '#06070a' },
+						motion: { mode: 'none' },
+						css: {
+							fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
+							fontSize: 310,
+							fontWeight: 700,
+							lineHeight: 1,
+							color: '#fa733d'
+						}
+					} )
+				] );
+
+				if ( id !== generation ) {
+
+					nextCard.dispose();
+					nextHero.dispose();
+					return;
+
+				}
+
+				statBackend.textContent = nextCard.stats.textBackend.toUpperCase();
+				statDraws.textContent = String( nextCard.stats.draws + nextHero.stats.draws );
+
+				for ( let i = 0; i < 2; i ++ ) {
+
+					statGlyphs.textContent = String( nextCard.stats.glyphs + nextHero.stats.glyphs );
+					await nextCard.rebuild();
+					if ( id !== generation ) {
+
+						nextCard.dispose();
+						nextHero.dispose();
+						return;
+
+					}
+
+				}
+
+				// Keep back faces unshadowed so front shadows never bleed through when orbiting
+				nextCard.traverse( ( obj ) => {
+
+					if ( obj.isMesh ) {
+
+						obj.material.side = THREE.DoubleSide;
+						obj.material.forceSinglePass = true;
+						if ( obj.receiveShadow && obj.material.isNodeMaterial ) {
+
+							obj.material.outputNode = frontFacing.select( output, diffuseColor );
+
+						}
+
+					}
+
+				} );
+
+				if ( card !== null ) card.dispose();
+				if ( hero !== null ) hero.dispose();
+				cardRig.clear();
+				heroPivot.clear();
+
+				card = nextCard;
+				hero = nextHero;
+				card.position.set( - card.width / 2, - card.height / 2, 0 );
+				hero.position.set( - hero.width / 2, - hero.height / 2, 0 );
+				heroPivot.position.set( card.width * 0.58, - card.height * 0.22, 1.05 );
+				heroPivot.rotation.set( 0.14, - 0.28, 0 );
+				cardRig.add( card );
+				heroPivot.add( hero );
+
+				status.textContent = `${ card.stats.glyphs + hero.stats.glyphs } glyphs · ${ card.stats.draws + hero.stats.draws } draws · ${ card.stats.textBackend }`;
+
+			}
+
+			function onWindowResize() {
+
+				camera.aspect = window.innerWidth / window.innerHeight;
+				camera.updateProjectionMatrix();
+				renderer.setSize( window.innerWidth, window.innerHeight );
+
+			}
+
+			function animate( now ) {
+
+				const dt = lastTime > 0 ? Math.min( ( now - lastTime ) * 0.001, 0.05 ) : 0;
+				lastTime = now;
+				if ( params.animate ) elapsed += dt;
+
+				const t = elapsed * 0.7;
+				stage.rotation.y = Math.sin( t ) * 0.22;
+				stage.rotation.x = Math.sin( t * 0.55 ) * 0.08;
+				heroPivot.rotation.y = - 0.28 + Math.sin( t * 1.1 ) * 0.16;
+				heroPivot.position.z = 1.05 + Math.sin( t * 0.85 ) * 0.1;
+
+				controls.update();
+				renderer.render( scene, camera );
+
+			}
+
+		</script>
+
+	</body>
+</html>

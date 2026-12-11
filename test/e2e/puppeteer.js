@@ -73,7 +73,10 @@ const exceptionList = [
 	'webgl_test_memory2',
 
 	// Webcam
-	'webgl_materials_video_webcam'
+	'webgl_materials_video_webcam',
+
+	// External library & platform-dependent font rasterization
+	'webgpu_text_ultra'
 
 ];
 

@@ -506,6 +506,7 @@
 		"webgpu_storage_buffer",
 		"webgpu_struct_drawindirect",
 		"webgpu_test_memory",
+		"webgpu_text_ultra",
 		"webgpu_texturegather",
 		"webgpu_texturegrad",
 		"webgpu_textures_2d-array",

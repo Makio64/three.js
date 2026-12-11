@@ -157,6 +157,29 @@
             </ul>
           </div>
 
+          <h2 id="ultra-text">8. ultra-text</h2>
+          <div>
+            <p>
+              The [link:https://github.com/Makio64/ultra-text ultra-text] package renders HTML and CSS
+              text for `WebGPURenderer` and TSL into retained instanced geometry in a single draw call,
+              without fetching font files or pre-baking glyph atlases offline. Because layout comes from
+              the browser, webfonts, CSS styling, color emoji, right-to-left and CJK scripts, and HTML
+              accessibility continue to work. It also adds capabilities including:
+            </p>
+            <ul>
+              <li>Runtime SDF atlas generation (GPU or CPU fallback) and analytic Slug curves for sharp text at any zoom</li>
+              <li>Custom TSL fill and vertex shader hooks, per-glyph motion, outlines, drop shadows, and shadows in 3D scenes</li>
+              <li>Automatic rebuilds on DOM, resize, or font changes, plus fast width-only text reflow</li>
+              <li>Direct capture of existing HTML elements (`DomText`) or CSS-styled strings (`Text`)</li>
+            </ul>
+
+            <h3 id="ultra-text-examples">Examples</h3>
+
+            <p>
+              [example:webgpu_text_ultra WebGPU / text / ultra]
+            </p>
+          </div>
+
         </div>
       </div>
     </div>
